@@ -145,6 +145,12 @@ table.kv tr.warnrow td{background:var(--warn-soft)}
 .files ul{list-style:none;margin:8px 0 0;padding:0}
 .files li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
 .files li:last-child{border-bottom:0}
+.duerow{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.duerow .t{flex:1;min-width:0}
+.duerow input{width:18px;height:18px;flex:0 0 auto}
+.duerow .dot{width:18px;text-align:center;color:var(--muted)}
+.duerow.dim{opacity:.45}
+@media print{.duerow .btn{display:none !important}.duerow.dim{opacity:1}}
 /* flow scenarios */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .tab{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;font-size:14px}
@@ -222,7 +228,7 @@ dialog::backdrop{background:rgba(10,15,25,.5)}
   <div class="top-in">
     <div class="brand">
       <h1>장기요양 신규기관 업무 흐름도</h1>
-      <small>교육컨설팅(시설·재가급여) 및 급여제공관리 전산 변경 자료 기준 · 자료 기준일은 하단 참조</small>
+      <small>교육컨설팅(시설·재가급여) 및 급여제공관리 전산 변경 자료 기준 · 자료 기준일은 하단 참조 · 시험판 v2 (2026-12-29)</small>
     </div>
     <div class="tools">
       <div class="search"><label class="sr" for="q">검색</label><input id="q" type="search" placeholder="용어 검색 (예: 건강검진, 전자서명)" autocomplete="off"></div>
@@ -259,7 +265,7 @@ const DOCS = {
   Q:{name:'급여제공관리 전산 변경사항 다빈도 질의응답(2026-01-27)', short:'다빈도 Q&A', pages:11}
 };
 const STEPS = [
-  {n:1,t:'개설 준비',d:'지정 신청·인력·시설 기준',empty:true},
+  {n:1,t:'개설 준비',d:'지정 신청·인력·시설 기준'},
   {n:2,t:'개설 직후 세팅',d:'기관 정보 게시·비치·게시 자료'},
   {n:3,t:'전산 준비',d:'종사자 로그인·권한·전자서명'},
   {n:4,t:'수급자 관리',d:'사정 → 계획 → 제공 → 평가'},
@@ -273,6 +279,51 @@ const ROLES = ['시설장','사회복지사','간호(조무)사','요양보호�
 const SVC = {요:'방문요양',목:'방문목욕',간:'방문간호',주:'주야간보호',단:'단기보호',복:'복지용구'};
 
 const NODES = [
+/* ───────── 1단계: 개설 준비 (법령 근거, 확인일 2026-12-29) ───────── */
+{id:'n101',step:1,tp:'SJ',title:'관할 시·군·구 사전 상담',
+ sum:'지정 신청 전에 지정기준을 관할 시·군·구청과 미리 상담할 수 있습니다.',
+ what:['설치하려는 지역의 담당 부서에 지정기준과 지역별 심사기준을 확인합니다.','심사위원회 구성·운영과 심사기준의 세부 사항은 시·군·구마다 정하므로 지역 안내문을 받아 둡니다.'],
+ basis:['노인장기요양보험법 시행규칙 제23조제4항·제7항'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n102',step:1,tp:'J',svc:'요목간',title:'시설·설비 기준: 방문요양·목욕·간호',
+ sum:'시설 전용면적 16.5㎡ 이상과 사무실·통신설비·비품을 갖춥니다.',
+ rows:[['공통','사무실, 통신설비·집기 등 사업에 필요한 설비와 비품'],['방문목욕','이동용 욕조 또는 이동목욕차량'],['방문간호','혈압계·온도계 등 방문간호에 필요한 비품']],
+ basis:['노인복지법 시행규칙 [별표9] (개정 2021-06-30)'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n103',step:1,tp:'J',svc:'주단',title:'시설·설비 기준: 주야간·단기보호',
+ sum:'시설 연면적 90㎡ 이상을 갖춥니다.',
+ rows:[['면적 추가','이용정원 6명 이상이면 1명당 6.6㎡ 이상의 생활실 또는 침실 공간을 추가 확보'],['침실(단기보호)','이용자 1명당 6.6㎡ 이상, 합숙용 침실 1실 4명 이하'],['필요 공간','생활실(주야간) 또는 침실(단기), 사무실, 의료·간호사실, 프로그램실, 물리(작업)치료실, 식당·조리실, 화장실, 세면장·목욕실, 세탁장·건조장 (10명 미만은 일부 공용 가능)']],
+ warn:['문턱 제거, 손잡이, 미끄럼 방지, 소화기구·비상구, 야간 상용등, 출입구 잠금장치 등 설비기준은 별표 원문을 함께 확인합니다.'],
+ basis:['노인복지법 시행규칙 [별표9] (개정 2021-06-30)'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n104',step:1,tp:'J',svc:'복',title:'시설·인력 기준: 복지용구',
+ sum:'진열·체험 공간 23.1㎡ 이상과 세정·소독·수선 공간 56.2㎡ 이상을 갖춥니다.',
+ who:['시설장 또는 관리책임자 1명'],
+ rows:[['필요 공간','사무실(다른 재가급여 사무실과 함께 쓸 수 없음), 진열·체험, 세정·소독·수선, 보관·관리·대여 공간']],
+ warn:['복지용구의 시설장(관리책임자)과 방문요양·목욕·간호의 시설장은 서로 겸직할 수 없습니다.'],
+ basis:['노인복지법 시행규칙 [별표9] (개정 2021-06-30)'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n105',step:1,tp:'J',svc:'요목간주단',title:'재가급여 인력 기준과 시설장 자격',
+ sum:'서비스 종류별 최소 인력을 갖춥니다. 시설장은 상근해야 합니다.',
+ who:['시설장'],
+ rows:[['방문요양','시설장 1, 사회복지사 1(수급자 15명 이상), 요양보호사 15명 이상(농어촌 5명 이상)'],['방문목욕','시설장 1, 요양보호사 2명 이상'],['방문간호','시설장 1, 간호사 또는 간호조무사 1명 이상'],['주야간보호(10명 이상)','시설장 1, 사회복지사 1명 이상, 간호(조무)사·물리(작업)치료사 1명 이상, 요양보호사 이용자 7명당 1명 이상, 조리원 1, 운전 보조원 1, 사무원 1(25명 이상)'],['단기보호(10명 이상)','시설장 1, 사회복지사 1명 이상, 간호(조무)사 30명당 1, 물리(작업)치료사 1(30명 이상), 요양보호사 4명당 1명 이상, 조리원 1'],['10명 미만','주야간·단기는 인원 구성이 달라 별표 원문에서 확인합니다.'],['시설장 자격','사회복지사·의료인 등(방문간호는 간호업무 2년 이상 상근 간호사). 그 밖의 인정 경력은 별표 원문 확인']],
+ warn:['여러 서비스를 함께 운영하면 겸직·병설 특례가 있으므로 별표9 제5호·제6호를 확인합니다.'],
+ basis:['노인복지법 시행규칙 [별표9] (개정 2021-06-30)','노인장기요양보험법 제31조제5항(방문간호 관리책임자)'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n106',step:1,tp:'S',title:'시설급여 시설·인력 기준',
+ sum:'노인요양시설은 정원 10명 이상, 공동생활가정은 5~9명입니다.',
+ who:['시설의 장(사회복지사 또는 의료인)'],
+ rows:[['면적','노인요양시설 1명당 연면적 23.6㎡ 이상, 공동생활가정 20.5㎡ 이상, 침실 1명당 6.6㎡ 이상·합숙 4명 이하'],['요양시설 30명 이상','시설장 1, 사회복지사 1, 의사(계약의사) 1명 이상, 간호(조무)사 25명당 1, 물리(작업)치료사 1, 요양보호사 2.1명당 1, 조리원 25명당 1 등'],['요양시설 10~29명','시설장 1, 사무국장·사회복지사 1, 의사 1, 간호(조무)사 1, 요양보호사 2.1명당 1, 조리원 1'],['공동생활가정','시설장·사무국장·사회복지사 1, 간호(조무)사·물리(작업)치료사 1, 요양보호사 3명당 1']],
+ warn:['토지·건물 소유권 등 설치 특례가 따로 있습니다. 임차해서 설치하려면 별표4 제2호를 먼저 확인합니다.','협약의료기관과 연계하면 의사(계약의사)를 두지 않을 수 있습니다.'],
+ basis:['노인복지법 시행규칙 [별표4] (개정 2024-12-31)'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n107',step:1,tp:'SJ',title:'지정신청서와 첨부서류 제출',
+ sum:'지정신청서를 관할 시장·군수·구청장에게 제출합니다.',
+ docs:['장기요양기관 지정신청서(별지 제19호서식)','일반현황·인력현황·시설현황 각 1부','사업자등록증 또는 고유번호증 사본 1부(행정정보 공동이용으로 확인되면 생략)','사업계획서와 운영규정 각 1부'],
+ basis:['노인장기요양보험법 제31조제1항','같은 법 시행규칙 제23조제1항'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n108',step:1,tp:'SJ',title:'지정 심사와 결과 통지',
+ sum:'지정 심사위원회가 심사하고 지정서를 발급하거나 거부 사유를 서면으로 알립니다.',
+ rows:[['검토 사항',['급여 제공 이력','운영자·종사자 예정자가 받은 행정처분 내용','운영 계획','지역의 노인인구·환자 수·급여 수요 등 지역 특성','시·군·구가 필요하다고 정한 사항']]],
+ basis:['노인장기요양보험법 제31조제3항','같은 법 시행규칙 제23조제3항·제5항·제6항'],asof:'법령 확인 2026-12-29',src:['국가법령정보센터']},
+{id:'n109',step:1,tp:'SJ',title:'전문인배상책임보험 가입',
+ sum:'급여 개시일부터 보장되도록 전문인배상책임보험에 가입합니다.',
+ rows:[['가입 기준','시설·주야간·단기: 그날의 수급자 또는 근무 종사자 기준 / 방문형: 그날 급여를 직접 제공하는 종사자 기준']],
+ warn:['2026년부터 입소형(시설·주야간·단기)은 미가입 비율에 따라 해당일 급여비용이 감액됩니다(10% 미만 97%, 10% 이상 30% 미만 95%, 30% 이상 90% 산정).','방문형에서 가족·친족에게만 가정방문급여를 제공하는 요원은 가입하지 않을 수 있습니다.'],
+ basis:['장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 제10조, 제68조제2호 (제2026-189호)','2026년도 노인장기요양보험 민원상담 사례집'],asof:'고시 확인 2026-12-29',src:['국가법령정보센터']},
 /* ───────── 2단계: 개설 직후 세팅 (기관운영) ───────── */
 {id:'n201',step:2,tp:'SJ',title:'장기요양기관 정보 홈페이지 게시',
  sum:'노인장기요양보험 홈페이지에 기관 정보를 게시하고, 변경되면 수정합니다.',chk:'전산',
@@ -288,7 +339,7 @@ const NODES = [
  J:{idx:'요13 · 목14 · 간13 · 주18 · 단13 · 복6',src:['J:54-57'],rows:[
    ['시·군·구 신고 항목','주소, 전화번호, 인력현황, 시설현황, 급여종류'],
    ['홈페이지 등록 항목','장기요양급여 이용계약에 관한 사항, 사진, 홈페이지 주소, 비급여대상 항목별 비용(주야간·단기보호), 교통편, 주차시설, 보험가입 여부 등'],
-   ['보험가입 세부','(요·목·간) 전문인배상책임보험 / (주·단) 전문인배상책임보험 외 배상 관련 보험 — 항목 전체는 원본 54쪽에서 확인 필요']]}},
+   ['보험가입 세부','(요·목·간) 전문인배상책임보험 / (주·단) 전문인배상책임보험, 화재·영업 배상책임보험']]}},
 
 {id:'n202',step:2,tp:'SJ',title:'운영규정 비치',
  sum:'직원이 열람할 수 있는 장소에 내용이 충실한 운영규정을 비치합니다.',chk:'현장 · 기록 · 전산',
@@ -309,7 +360,7 @@ const NODES = [
  sum:'제품 전시, 안내책자, 소독매뉴얼, 제품수리·보수관리 지침을 갖춥니다.',chk:'현장 · 기록 · 전산',idx:'복1 · 복2 · 복3',
  what:['복지용구 23종 제품을 전시하고 안내책자를 비치합니다. 각 제품별 총 가격과 본인부담금을 구분하여 표시합니다.','복지용구 소독매뉴얼(품목별·재료별 소독, 세척 용구 관리 포함)을 비치합니다.','제품수리·보수관리 지침에 제품 사후관리(A/S 등) 방법과 처리기한을 포함합니다.'],
  rows:[['전시 대상 23종','이동변기, 목욕의자, 성인용보행기, 안전손잡이, 미끄럼방지용품, 간이변기, 지팡이, 욕창예방방석, 자세변환용구, 요실금팬티, 수동휠체어, 전동침대, 수동침대, 이동욕조, 목욕리프트, 배회감지기, 경사로, 욕창예방매트리스, 구강세척기, 기저귀센서, 배회감지기(태그형), 고관절보호대, 이승보조기기']],
- warn:['23종 중 20종 이상을 취급해야 평가기준을 충족한 것으로 봅니다.','소독을 전량 위탁하는 경우에도 소독매뉴얼은 비치해야 하며, 대여제품을 전혀 취급하지 않으면 인정되지 않습니다.','전동침대·수동침대의 전시 예외 규정은 원본 48쪽에서 확인 필요합니다.'],
+ warn:['23종 중 20종 이상을 취급해야 평가기준을 충족한 것으로 봅니다.','소독을 전량 위탁하는 경우에도 소독매뉴얼은 비치해야 하며, 대여제품을 전혀 취급하지 않으면 인정되지 않습니다.','전동침대를 전시하고 안내책자를 비치하면 수동침대도 전시·비치한 것으로 봅니다. 전동침대 없이 수동침대만 전시·비치하면 수동침대만 인정됩니다.'],
  basis:['복지용구 급여범위 및 급여기준 등에 관한 고시 제2조, 제5조'],src:['J:48-50']},
 
 {id:'n205',step:2,tp:'SJ',svc:'주단',title:'실내 환기 점검표 비치',
@@ -318,7 +369,7 @@ const NODES = [
  warn:['여러 층을 사용하면 각 층마다 1개 이상의 점검표를 비치해야 합니다.','해당 층에 수급자가 전혀 이용하지 않는 공간이거나 급·배기 기계를 사용하는 경우 점검표 비치는 예외로 인정됩니다.','평가일 현장에 비치(부착)된 점검표의 작성 현황만 확인하며 점검기록 누적 관리는 필요하지 않습니다.'],
  docs:['「입소형 장기요양기관 환기 방법」 동영상 안내(홈페이지 알림·자료실 / 알림방 / 공지사항)'],
  S:{idx:'시설 9 · 공생 9',src:['S:49']},
- J:{idx:'주9 · 단6',src:['J:51'],rows:[['병설기관','단독기관이 아닌 병설기관은 단기보호 자료를 별도로 마련하지 않은 경우의 처리 기준이 있습니다(원본 51쪽 확인 필요).']]}},
+ J:{idx:'주9 · 단6',src:['J:51'],rows:[['병설기관','단독기관이 아닌 병설기관이 단기보호 자료를 별도로 마련해 두지 않은 때에는 요양시설·주야간보호의 관리내용을 확인해 평가합니다.']]}},
 
 {id:'n206',step:2,tp:'S',title:'급여이용 정보 게시',
  sum:'급여 선택에 도움이 되는 중요 사항을 수급자가 잘 볼 수 있는 곳에 게시합니다.',chk:'현장',idx:'시설 18 · 공생 17',
@@ -483,7 +534,7 @@ NODES.push(
  docs:['욕구조사기록지 서식','장기요양기관 욕구조사기록지 작성매뉴얼'],basis:['노인장기요양보험법 제3조'],src:['J:79-83','J:114','J:116']},
 {id:'n434',step:4,tp:'J',svc:'요목간주단',title:'낙상·욕창 위험도 평가와 인지기능 평가',idx:'요16 · 목17 · 간15 / 주21 / 단15',chk:'기록',
  sum:'대면 실시가 원칙이며 해당 급여직원이 실시합니다. 신규 수급자는 급여제공 시작일까지 실시합니다.',
- when:'(주야간) 반기별 1회 이상. (방문요양·목욕·간호) 원본 84쪽은 반기별 1회 이상, 85쪽은 연 1회 이상으로 병기되어 있어 적용 구분은 원본에서 확인 필요합니다. (단기보호) 급여제공 시작일까지 실시합니다.',
+ when:'(주야간) 반기별 1회 이상. (방문요양·목욕·간호) 반기별 1회 이상으로 챙기시기를 권합니다. 교육컨설팅 자료에는 반기별 1회와 연 1회가 함께 실려 있어 확인 필요합니다. 2026년 재가급여 평가매뉴얼 다빈도 Q&A(민간업체 게시 사본)는 반기별 1회를 원칙으로 안내합니다. (단기보호) 급여제공 시작일까지 실시합니다.',
  what:['낙상·욕창 위험도 평가: 검증된 도구로 객관적으로 수준을 파악합니다. 인지기능 평가: 해당 급여직원이 실시한 경우만 인정하되, 공인된 전문기관(병원, 보건소, 치매안심센터 등)의 검사도 인정됩니다.','필수사항: 수급자명, 일자, 작성자명'],
  rows:[['평가도구 예시',['낙상위험: Bobath Memorial Hospital Fall Risk Assessment Scale, Morse Fall Scale','욕창위험: Braden scale, Norton scale, Gosnell scale, Knoll scale','인지기능: CIST(인지선별검사) 등']]],
  warn:['수급자가 치매진단을 받은 경우 처방전 등 객관적 자료로 확인하며, 자료의 처방일·진단일은 해당 회계반기 기준입니다.','외부 전문기관 검사도 평가도구에 포함된 모든 기록(예: CIST 그림)이 확인되지 않으면 인정되지 않습니다.'],
@@ -587,7 +638,7 @@ NODES.push(
  sum:'수급자(보호자)에게 폭언·폭행·성희롱 예방과 상호 존중 내용을 안내하고, 직원이 대응지침을 숙지하게 합니다.',
  what:['안내 내용: 폭언·폭행·성희롱 발생 예방 수칙(성적 표현 금지 등), 상호존중 수칙(존칭 사용 등)','안내 기록 필수사항: 안내일자, 안내방법, 수급자명, 보호자명(관계) 등(원본 72쪽 기준)','직원이 「직원」 인권침해 대응지침의 인권침해 유형과 대응방법을 알고 있는지 면담으로 확인합니다.'],
  S:{idx:'시설 7 · 공생 7',when:'급여개시일까지 모든 수급자(보호자)에게 문자 등으로 안내합니다.',src:['S:72-74']},
- J:{idx:'요6 · 목6 · 간4 · 주7 · 단4',when:'평가일 현재 급여계약을 유지하는 모든 수급자(보호자)에게 연 1회 이상 안내합니다. 신규 수급자 안내 시기는 원본 67쪽에서 확인 필요합니다.',src:['J:67-69'],warn:['평가 당일 기록이 확인되지 않으면 인정되지 않으며, 다른 평가기준과 중복하여 인정하지 않습니다.','단기보호는 일부 평가기준이 제외됩니다.','비대면 안내(우편, SMS, 이메일)는 발송내역을, 대면 안내는 상담일지·급여제공기록지 등을 확인합니다.']}},
+ J:{idx:'요6 · 목6 · 간4 · 주7 · 단4',when:'평가일 현재 급여계약을 유지하는 모든 수급자(보호자)에게 연 1회 이상 안내합니다. 신규 수급자에게는 급여제공 시작일까지 안내합니다.',src:['J:67-69'],warn:['평가 당일 기록이 확인되지 않으면 인정되지 않으며, 다른 평가기준과 중복하여 인정하지 않습니다.','단기보호는 일부 평가기준이 제외됩니다.','비대면 안내(우편, SMS, 이메일)는 발송내역을, 대면 안내는 상담일지·급여제공기록지 등을 확인합니다.']}},
 {id:'n509',step:5,tp:'SJ',title:'직원 권익 향상(5대 보험·복지·고충처리)',chk:'기록 · 전산 · 면담',
  sum:'5대 보험 가입·완납, 복지제도 운영, 고충처리절차 안내와 조치를 확인합니다.',
  what:['5대 보험(국민건강보험, 노인장기요양보험, 국민연금, 고용보험, 산업재해보상보험) 가입과 완납은 평가일 기준으로 확인하며, 평가일 이후 완납은 인정되지 않습니다.','직원은 고충처리절차(접수, 처리, 결과 안내, 응답 기한)를 알고 그에 따른 적절한 조치를 받아야 하며, 면담으로 확인합니다.'],
@@ -615,7 +666,7 @@ NODES.push(
  sum:'정기평가는 3년 주기이며, 정기평가 최하위 등급 기관 등은 수시평가 대상입니다.',
  what:['공단은 장기요양급여의 종류별로 3년마다 정기평가를 실시합니다. 재난 등으로 정기평가가 어려우면 평가위원회 심의로 실시하지 않을 수 있습니다.','수시평가 대상: ① 정기평가 결과 최하위등급 기관 ② 휴업 등으로 정기평가를 받지 못한 기관 ③ 서비스 질 개선 등이 필요하다고 평가위원회가 정한 기관','공단은 정기·수시평가 개시 30일 전까지 평가대상, 평가기간, 평가방법 및 절차 등의 계획을 공고합니다.'],
  rows:[['최근 운영 현황(원본 표)',['2023년: 정기 재가(짝수) / 수시 시설','2024년: 정기 재가(홀수) / 수시 재가(짝수)','2025년: 정기 시설 / 수시 재가(홀수)','2026년: 정기 재가(짝수) / 수시 시설']],['평가 항목(법 제54조제2항)','① 수급자의 권리와 편의에 대한 만족도 ② 급여제공 과정 ③ 운영실태, 종사자의 전문성 및 시설 환경 ④ 그 밖에 운영 개선에 관한 사항']],
- warn:['신규 개설기관의 최초 평가 시점은 원본에 명시되어 있지 않아 확인이 필요합니다. 2026년 재가급여 정기평가는 2024-12-31까지 지정 또는 설치된 재가급여 기관 중 기관기호 끝자리가 짝수인 기관이 대상입니다(원본 10쪽).'],
+ warn:['신규 개설기관의 최초 평가 시점은 교육컨설팅 자료에도 없습니다. 공단의 평가계획 공고에서 확인하세요. 2026년 재가급여 정기평가는 2024-12-31까지 지정 또는 설치된 재가급여 기관 중 기관기호 끝자리가 짝수인 기관이 대상입니다(원본 10쪽).'],
  basis:['노인장기요양보험법 제54조','장기요양기관 평가방법 등에 관한 고시'],src:['S:7-9','J:7-10']},
 {id:'n702',step:7,tp:'SJ',title:'평가 대상 선정·제외·불가 사유',chk:'',
  sum:'2026년 재가급여 정기평가 추진 계획의 선정 제외 및 평가불가 기준을 참고합니다.',
@@ -662,8 +713,8 @@ NODES.push(
  basis:['노인장기요양보험법 제37조제1항, 제37조의5제1항','시행규칙 [별표2] 행정처분의 기준'],src:['S:30','J:30']},
 {id:'n802',step:8,tp:'SJ',title:'자료제출 불응·허위 제출 시 과태료',chk:'',
  sum:'공단의 자료제출 요구에 따르지 않거나 거짓으로 제출하면 500만원 이하의 과태료 대상입니다.',
- rows:[['부과기준 표(시행령 [별표3])',['법 제60조에 따른 자료제출 요구에 따르지 않거나 거짓으로 자료제출을 한 경우(법 제69조제1항제7호)','1차 위반 100 / 2차 위반 200 / 3차 이상 위반 300']]],
- warn:['원본 표에 금액 단위가 표기되어 있지 않습니다. 법 제69조의 상한(500만원 이하)으로 볼 때 만원 단위로 판단됩니다〔추정〕· 확인 필요.','공단은 필요하다고 인정할 때 수급자, 장기요양기관 및 의료기관에 자료제출을 요구할 수 있고, 요구받은 자는 성실히 응해야 합니다(법 제60조).'],
+ rows:[['부과기준 표(시행령 [별표3])',['법 제60조에 따른 자료제출 요구에 따르지 않거나 거짓으로 자료제출을 한 경우(법 제69조제1항제7호)','1차 위반 100만원 / 2차 위반 200만원 / 3차 이상 위반 300만원']]],
+ warn:['금액 단위는 만원입니다(노인장기요양보험법 시행령 [별표3], 2024-07-02 개정).','공단은 필요하다고 인정할 때 수급자, 장기요양기관 및 의료기관에 자료제출을 요구할 수 있고, 요구받은 자는 성실히 응해야 합니다(법 제60조).'],
  basis:['노인장기요양보험법 제60조, 제69조제1항제7호','노인장기요양보험법 시행령 제29조 [별표3]'],src:['S:31-32','J:31-32']},
 {id:'n803',step:8,tp:'SJ',title:'기관 정보 미게시·거짓 게시 시 과태료',chk:'',
  sum:'장기요양기관 정보를 정당한 사유 없이 게시하지 않거나 거짓으로 게시하면 500만원 이하의 과태료가 부과됩니다.',
@@ -766,17 +817,18 @@ const LS={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 };
-const DATA_DATE='자료 기준일: 급여제공관리 전산 변경 안내 2026-01-21 · 다빈도 Q&A 2026-01-27 · 교육컨설팅 자료(시설·재가)는 원본에 작성일 표기가 없고 파일 저장일은 2026-04-08입니다.';
+const DATA_DATE='원본 대조: 2026-12-29 (전산 변경 안내 33쪽 자료는 대조 전) / 1단계 개설 준비: 법령·고시 확인일 2026-12-29 / 그 밖의 자료 기준일: 급여제공관리 전산 변경 안내 2026-01-21 · 다빈도 Q&A 2026-01-27 · 교육컨설팅 자료(시설·재가)는 원본에 작성일 표기가 없고 파일 저장일은 2026-04-08입니다.';
 
 /* ───── 상태 ───── */
-let st=Object.assign({type:null,svc:'요목간주단복',role:'',step:1},LS.get('ltc.state',{}));
+let st=Object.assign({type:null,svc:'요목간주단복',role:'',step:1,mode:'steps'},LS.get('ltc.state',{}));
+let cyc=LS.get('ltc.cycle',{});
 let done=LS.get('ltc.done',{});
 let mine=LS.get('ltc.mine',{});
 let user=LS.get('ltc.user',{nodes:[]});
 if(!user||!Array.isArray(user.nodes)) user={nodes:[]};
 let open={};            // 카드 펼침 상태(세션 한정)
 let view={q:'',tab6:'flow',sc:'s1',faqq:'',faqc:'전체'};
-const saveState=()=>LS.set('ltc.state',{type:st.type,svc:st.svc,role:st.role,step:st.step});
+const saveState=()=>LS.set('ltc.state',{type:st.type,svc:st.svc,role:st.role,step:st.step,mode:st.mode});
 const saveDone=()=>LS.set('ltc.done',done);
 const saveMine=()=>LS.set('ltc.mine',mine);
 const saveUser=()=>LS.set('ltc.user',user);
@@ -813,6 +865,15 @@ function srcLabel(s){
   const d=DOCS[m[1]]; if(!d) return s;
   if(m[1]==='Q') return d.short+' '+m[2];
   return d.short+' p.'+m[2];
+}
+function baseDate(r){
+  if(r.asof) return r.asof;
+  if(r.user) return '직접 추가한 자료';
+  const out=[];
+  arr(r.src).forEach(s=>{const k=String(s).split(':')[0];
+    const d=(k==='S'||k==='J')?'교육자료(작성일 미표기, 파일 저장 2026-04-08)':k==='D'||k==='F'?'전산 안내 2026-01-21':k==='Q'?'질의응답 2026-01-27':'';
+    if(d&&out.indexOf(d)<0) out.push(d);});
+  return out.join(' · ')||'기준일 미확인';
 }
 function cell(v){
   if(Array.isArray(v)) return '<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
@@ -859,7 +920,7 @@ function nodeHTML(n,i){
     '<button class="nhead" type="button" aria-expanded="'+isOpen+'" aria-controls="body-'+esc(n.id)+'" data-toggle="'+esc(n.id)+'">'+
     '<span class="nnum">'+i+'</span><span class="ntitle"><b>'+esc(r.title)+'</b>'+(r.sum?'<span class="s">'+esc(r.sum)+'</span>':'')+(badges.length?'<span class="badges">'+badges.join('')+'</span>':'')+'</span><span class="chev" aria-hidden="true">▶</span></button>'+
     '<div class="nbody" id="body-'+esc(n.id)+'"'+(isOpen?'':' hidden')+'><table class="kv"><tbody>'+rows+'</tbody></table>'+
-    (srcs?'<div class="srcline"><span>출처</span>'+srcs+'</div>':'')+foot+'</div></article>';
+    (srcs?'<div class="srcline"><span>출처</span>'+srcs+'</div>':'')+'<div class="srcline"><span>기준일</span><span class="src">'+esc(baseDate(r))+'</span></div>'+foot+'</div></article>';
 }
 
 /* ───── 시작 화면 ───── */
@@ -869,7 +930,7 @@ function renderStart(){
   const roleChips=['<button class="chip" type="button" data-role="" aria-pressed="'+(!st.role)+'">전체</button>'].concat(ROLES.map(r=>'<button class="chip" type="button" data-role="'+esc(r)+'" aria-pressed="'+(st.role===r)+'">'+esc(r)+'</button>')).join('');
   $('#start').innerHTML=
    '<div class="hero"><h2 id="h-start">장기요양기관 신규기관 업무 흐름도</h2><p>급여 유형을 고르면 개설 직후부터 지정 갱신까지 9단계로 업무를 안내합니다.</p></div>'+
-   '<div class="notice amber"><b>자료 범위 안내</b> 1단계 ‘개설 준비’(지정 신청·인력·시설 기준)는 제공된 5개 원본 자료에 내용이 없어 비워 두었습니다. 근거 자료는 상단 ‘자료 추가·업로드’로 나중에 올릴 수 있습니다.</div>'+
+   '<div class="notice amber"><b>시험판 안내</b> 1단계 ‘개설 준비’는 법령·고시를 근거로 새로 채웠습니다(확인일 2026-12-29). 시·군·구별 심사기준은 지역 안내를 함께 확인해 주세요.</div>'+
    '<div class="choose">'+
    '<button class="choice" type="button" data-type="S" aria-pressed="'+(t==='S')+'"><h3>시설급여</h3><p>노인요양시설·노인요양공동생활가정 기준. 시설과 공생(공동생활가정)의 주기가 다른 항목은 함께 표기합니다.</p></button>'+
    '<button class="choice" type="button" data-type="J" aria-pressed="'+(t==='J')+'"><h3>재가급여</h3><p>방문요양·방문목욕·방문간호·주야간보호·단기보호·복지용구 기준. 아래에서 운영하는 서비스를 고릅니다.</p></button></div>'+
@@ -878,7 +939,7 @@ function renderStart(){
    '<div class="panel"><h3>역할 강조(선택)</h3><div class="chips">'+roleChips+'</div><p class="hint">원본에 담당 직종이 명시된 항목 중 선택한 역할과 무관한 항목은 흐리게 표시됩니다. 담당이 명시되지 않은 항목은 그대로 표시됩니다.</p></div></div>'+
    '<div class="panel"><h3>사용 방법</h3><p style="margin:0">왼쪽 단계 목록에서 단계를 고르고, 항목을 눌러 펼치면 무엇을·누가·언제·서식·근거·주의 사항이 표로 나타납니다. 각 항목에는 원본 자료명과 쪽수를 표기했습니다. ‘확인함’ 체크와 ‘기관 내 담당’ 입력은 이 브라우저에만 저장됩니다.</p>'+
    '<div class="legend"><span><span class="badge blue">지표 …</span> 원본의 평가지표 번호</span><span><span class="badge teal">확인방법</span> 기록·현장·면담·전산</span><span><span class="badge gray">담당 직종 원본 미명시</span> 담당자 지정 필요</span></div></div>'+
-   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="go" type="button"'+(t?'':' disabled')+'>'+(t?'단계별 안내 시작':'급여 유형을 먼저 선택해 주세요')+'</button></div>';
+   '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="go-due" type="button"'+(t?'':' disabled')+'>'+(t?'챙길 일 보기(매월·분기)':'급여 유형을 먼저 선택해 주세요')+'</button>'+(t?'<button class="btn" id="go" type="button">단계별 안내 시작</button>':'')+'</div>';
 }
 
 /* ───── 스테퍼 ───── */
@@ -920,8 +981,8 @@ function faqHTML(){
   const cats=['전체'].concat(Array.from(new Set(FAQ.map(f=>f.c))));
   const q=view.faqq.trim().toLowerCase();
   const list=FAQ.filter(f=>(view.faqc==='전체'||f.c===view.faqc)&&(!q||(f.q+' '+f.a).toLowerCase().indexOf(q)>=0));
-  return '<div class="faqbar"><input id="faq-q" type="search" placeholder="Q&A 안에서 검색" value="'+esc(view.faqq)+'" aria-label="Q&A 검색"><div class="chips">'+cats.map(c=>'<button class="chip" type="button" data-faqc="'+esc(c)+'" aria-pressed="'+(view.faqc===c)+'">'+esc(c)+'</button>').join('')+'</div></div>'+
-    (list.length?list.map(f=>'<details class="faq"><summary><span class="qn">Q'+f.n+'</span><span>'+esc(f.q)+'</span></summary><div class="ans"><p>'+esc(f.a)+'</p><div class="srcline"><span class="badge gray">'+esc(f.c)+'</span><span class="src">'+esc(srcLabel('Q:Q'+f.n))+'</span></div></div></details>').join(''):'<p class="hint">검색 결과가 없습니다.</p>');
+  return '<div class="faqbar"><input id="faq-q" type="search" placeholder="Q&A 안에서 검색" value="'+esc(view.faqq)+'" aria-label="Q&A 검색"><div class="chips">'+cats.map(c=>'<button class="chip" type="button" data-faqc="'+esc(c)+'" aria-pressed="'+(view.faqc===c)+'">'+esc(c)+'</button>').join('')+'</div></div><div id="faq-list">'+
+    (list.length?list.map(f=>'<details class="faq"><summary><span class="qn">Q'+f.n+'</span><span>'+esc(f.q)+'</span></summary><div class="ans"><p>'+esc(f.a)+'</p><div class="srcline"><span class="badge gray">'+esc(f.c)+'</span><span class="src">'+esc(srcLabel('Q:Q'+f.n))+'</span></div></div></details>').join(''):'<p class="hint">검색 결과가 없습니다.</p>')+'</div>';
 }
 function step6HTML(){
   const tabs=[['flow','결재 흐름도'],['rules','서명·결재 규칙'],['chg','화면 변경사항'],['faq','자주 묻는 질문 25']];
@@ -931,15 +992,139 @@ function step6HTML(){
     '<div class="tabs" role="tablist" aria-label="6단계 구성">'+tabs.map(t=>'<button class="tab" role="tab" type="button" data-tab6="'+t[0]+'" aria-selected="'+(view.tab6===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+body;
 }
 
+/* ───── 챙길 일(시기별) ─────
+   [항목id, 급여(S/J/SJ), 주기, 할 일, 서비스(재가, 선택)]  항목 내용에서 뽑아 정리했습니다. */
+const DUE=[
+ ['n439','J','month','수급자(보호자) 상담 (방문요양은 방문상담)','요목간'],
+ ['n437','J','month','급여제공기록지 제공 (주야간보호)','주'],
+ ['n444','J','month','대여 수급자(보호자) 상담 (방문 또는 유선)','복'],
+ ['n209','SJ','month','해당 월 식단표 게시','주단'],
+ ['n442','J','month','사회적응 프로그램 실시','주'],
+ ['n412','S','month','계약의사 진찰 월 2회 이상 (모든 수급자)'],
+ ['n439','J','quarter','수급자(보호자) 상담 (주야간보호)','주'],
+ ['n511','J','quarter','요양보호사 상담','요목'],
+ ['n444','J','quarter','대여 수급자 방문','복'],
+ ['n509','J','quarter','직원 복지(포상 등) 제공과 증빙 보관'],
+ ['n201','SJ','quarter','기관 홈페이지 현원 갱신 (3개월마다)'],
+ ['n409','S','quarter','수급자·보호자 상담 (공동생활가정은 반기)'],
+ ['n410','S','quarter','사례관리 회의 (현원 30인 이상. 10~29인은 반기)'],
+ ['n504','S','quarter','노인인권·학대 예방 교육'],
+ ['n408','S','quarter','프로그램 의견 수렴 (공동생활가정 제외)'],
+ ['n201','SJ','half','홈페이지 프로그램 정보 갱신 (6개월마다)'],
+ ['n440','J','half','급여제공 결과평가 (30일 이내 계획 재작성)','요주'],
+ ['n441','J','half','사례관리 회의 (30일 이내 급여 반영)','요주'],
+ ['n434','J','half','낙상·욕창 위험도와 인지기능 평가 (주야간보호)','주'],
+ ['n434','J','half','위험도·인지기능 평가 (방문형: 자료에 연 1회도 있어 확인 필요)','요목간'],
+ ['n504','J','half','노인인권·학대 예방 교육'],
+ ['n512','J','half','인지프로그램 관련 직원 교육','요'],
+ ['n402','S','half','욕구사정 (공동생활가정은 연 1회)'],
+ ['n403','S','half','낙상·욕창 위험도와 인지기능 평가 (공동생활가정은 연 1회)'],
+ ['n404','S','half','급여제공계획 수립 (공동생활가정은 연 1회)'],
+ ['n411','S','half','급여제공 결과평가 (30일 이내 계획 재작성)'],
+ ['n507','S','half','구강건강 교육'],
+ ['n501','SJ','year','직원 건강검진(결핵 포함)'],
+ ['n503','SJ','year','운영규정·급여제공지침 직원 교육'],
+ ['n502','S','year','직무스트레스 해소 프로그램·근골격계 검사'],
+ ['n505','S','year','CCTV 영상정보 관리 직원 교육'],
+ ['n506','S','year','생애말기돌봄 교육(대면)'],
+ ['n401','S','year','수급자 건강진단'],
+ ['n407','S','year','기능회복훈련 계획 수립'],
+ ['n408','S','year','프로그램 계획 수립과 의견 반영'],
+ ['n433','J','year','욕구사정','요목주'],
+ ['n435','J','year','급여제공계획 수립·설명·통보','요목간주'],
+ ['n432','J','year','8가지 지침 설명 (주야간·단기)','주단'],
+ ['n442','J','year','프로그램 연간계획·기능회복훈련 계획','주'],
+ ['n439','J','year','상담 결과의 급여 반영','요목간주'],
+ ['n508','J','year','수급자(보호자) 인권보호 안내'],
+ ['n508','J','newr','인권보호 안내: 급여제공 시작일까지'],
+ ['n205','SJ','day','실내 환기 하루 3회 이상, 점검표 기록','주단'],
+ ['n437','J','week','급여제공기록지 제공 (방문형. 전자 전송이면 월 1회)','요목간'],
+ ['n437','J','week','상태변화 기록','요목간주'],
+ ['n442','J','week','신체기능·인지기능 프로그램 각 주 3회 이상','주'],
+ ['n408','S','week','프로그램 실시 (신체·여가 주 2회, 인지 주 3회 이상)'],
+ ['n431','J','newr','계약 시 급여제공범위 안내, 계획서 부본 비치','요목간'],
+ ['n433','J','newr','욕구사정: 급여제공 시작일까지','요목주단'],
+ ['n434','J','newr','위험도·인지기능 평가: 급여제공 시작일까지','요목간주단'],
+ ['n435','J','newr','급여제공계획 수립·서명·통보: 급여제공 시작일까지','요목간주단'],
+ ['n432','J','newr','8가지 지침 안내: 시작일부터 14일 이내 (주야간·단기)','주단'],
+ ['n444','J','newr','복지용구 계약 설명·사용설명서 제공','복'],
+ ['n401','S','newr','건강진단 결과 제출: 입소일까지'],
+ ['n402','S','newr','욕구사정: 급여개시 전'],
+ ['n403','S','newr','위험도·인지기능 평가: 급여개시 전'],
+ ['n404','S','newr','급여제공계획 수립: 급여개시 전'],
+ ['n406','S','newr','72시간 집중배설관찰: 14일 이내'],
+ ['n409','S','newr','입소일부터 4주간 주 1회 이상 면담'],
+ ['n508','S','newr','인권보호 안내: 급여개시일까지'],
+ ['n501','SJ','news','건강검진 결과통보서: 근무 시작일까지'],
+ ['n503','SJ','news','운영규정·지침 교육: 7일 이내'],
+ ['n301','SJ','news','종사자 로그인 인증서 등록'],
+ ['n302','SJ','news','직종별 화면 권한 부여'],
+ ['n438','J','change','직원이 바뀌면 14일 이내 수급자(보호자) 상담','요목간'],
+ ['n436','J','change','계획이 바뀌면 설명·서명 후 시작일까지 통보 (방문요양)','요'],
+ ['n443','J','change','급여 종료 시 연계기록지 제공','주단'],
+ ['n412','S','change','퇴소·전원 시 연계기록지 제공'],
+ ['n701','SJ','long','정기평가 3년 주기 (계획 공고 확인)'],
+ ['n901','SJ','long','지정 갱신 6년 (만료 90일 전까지 신청)']
+];
+const PERIODS=[['month','매월'],['quarter','분기마다'],['half','반기마다'],['year','연 1회 이상'],['week','매주'],['day','매일'],['newr','새 수급자가 생기면'],['news','새 직원이 오면'],['change','변경·종료가 있으면'],['long','장기 일정']];
+function cycleKey(p){
+  const d=new Date(), y=d.getFullYear(), m=d.getMonth()+1;
+  const two=n=>String(n).padStart(2,'0');
+  if(p==='day') return y+'-'+two(m)+'-'+two(d.getDate());
+  if(p==='week'){ const mon=new Date(y,d.getMonth(),d.getDate()-((d.getDay()+6)%7)); return 'w'+mon.getFullYear()+'-'+two(mon.getMonth()+1)+'-'+two(mon.getDate()); }
+  if(p==='month') return y+'-'+two(m);
+  if(p==='quarter') return y+'-Q'+Math.ceil(m/3);
+  if(p==='half') return y+'-H'+(m<=6?1:2);
+  if(p==='year') return String(y);
+  return '';
+}
+function cycleLabel(p){
+  const k=cycleKey(p); if(!k) return '';
+  if(p==='week') return k.slice(1)+' 시작 주';
+  if(p==='month') return k.slice(0,4)+'년 '+Number(k.slice(5))+'월';
+  if(p==='quarter') return k.slice(0,4)+'년 '+k.slice(-1)+'분기';
+  if(p==='half') return k.slice(0,4)+'년 '+(k.slice(-1)==='1'?'상':'하')+'반기';
+  if(p==='year') return k+'년';
+  return '오늘 '+k;
+}
+function dueRows(){
+  return DUE.map(e=>({id:e[0],tp:e[1],p:e[2],text:e[3],svc:e[4]||''})).filter(e=>{
+    if(e.tp.indexOf(st.type)<0) return false;
+    const n=NODES.find(x=>x.id===e.id); if(!n||!visible(n)) return false;
+    if(st.type==='J'&&e.svc&&!e.svc.split('').some(c=>st.svc.indexOf(c)>=0)) return false;
+    e.node=n; return true;
+  });
+}
+function dueHTML(){
+  const rows=dueRows();
+  let h='<div class="stage-head"><h2>챙길 일</h2><span class="sub">주기별 정리 · 체크는 이 브라우저에만 저장되고 주기가 바뀌면 새로 시작합니다</span></div>';
+  h+=PERIODS.map(([p,label])=>{
+    const l=rows.filter(e=>e.p===p); if(!l.length) return '';
+    const key=cycleKey(p);
+    const n=key?l.filter(e=>cyc[key+'|'+p+'|'+e.id+'|'+e.text]).length:0;
+    return '<div class="panel"><h3>'+label+(key?' <span class="badge blue">'+esc(cycleLabel(p))+'</span> <span class="badge gray">'+n+' / '+l.length+'</span>':'')+'</h3>'+
+      l.map(e=>{const k=key?key+'|'+p+'|'+e.id+'|'+e.text:'';
+        const dim=!roleMatch(resolve(e.node));
+        return '<div class="duerow'+(dim?' dim':'')+'">'+(key?'<input type="checkbox" aria-label="완료: '+esc(e.text)+'" data-cyc="'+esc(k)+'"'+(cyc[k]?' checked':'')+'>':'<span class="dot">•</span>')+
+          '<span class="t">'+esc(e.text)+'</span><button class="btn sm" type="button" data-gostep="'+e.node.step+'" data-open="'+esc(e.id)+'">근거 보기</button></div>';
+      }).join('')+'</div>';
+  }).join('');
+  return h;
+}
+function modeTabs(){
+  return '<div class="tabs" role="tablist" aria-label="보기 방식"><button class="tab" role="tab" type="button" data-mode="steps" aria-selected="'+(st.mode!=='due')+'">단계별 안내</button><button class="tab" role="tab" type="button" data-mode="due" aria-selected="'+(st.mode==='due')+'">챙길 일(시기별)</button></div>';
+}
+
 /* ───── 단계 렌더 ───── */
 function renderStage(){
+  if(st.mode==='due'){ $('#stage').innerHTML=modeTabs()+dueHTML(); return; }
   const s=STEPS.find(x=>x.n===st.step)||STEPS[0];
   const ns=stepNodes(s.n);
   const typeLabel=st.type==='S'?'시설급여':'재가급여';
-  let h='<div class="stage-head"><h2>'+s.n+'단계 · '+esc(s.t)+'</h2><span class="sub">'+esc(s.d)+'</span></div>'+
+  let h=modeTabs()+'<div class="stage-head"><h2>'+s.n+'단계 · '+esc(s.t)+'</h2><span class="sub">'+esc(s.d)+'</span></div>'+
     '<div class="ctx"><span class="badge blue">'+typeLabel+'</span>'+(st.type==='J'?st.svc.split('').map(c=>'<span class="badge gray">'+SVC[c]+'</span>').join(''):'')+(st.role?'<span class="badge teal">'+esc(st.role)+' 강조</span>':'')+'</div>';
   if(s.n===1 && ns.length===0){
-    h+='<div class="empty"><h3>자료 추가 필요</h3><p style="margin:0 0 10px">개설 준비(지정 신청, 인력·시설 기준 등)는 제공된 5개 원본 자료(교육컨설팅 시설·재가, 전산 변경 안내, 업무수행일지 흐름도, 다빈도 Q&A)에 근거가 없어 비워 두었습니다. 근거 문서를 업로드하거나 항목을 직접 추가하면 이 단계에 표시됩니다.</p><button class="btn primary" type="button" data-openadd="items" data-step="1">이 단계에 자료 추가</button> <button class="btn" type="button" data-openadd="files" data-step="1">근거 파일 업로드</button></div>';
+    h+='<div class="empty"><h3>자료 추가 필요</h3><p style="margin:0 0 10px">개설 준비(지정 신청, 인력·시설 기준 등)는 제공된 5개 원본 자료에 근거가 없어 비워 두었습니다. 근거 문서를 업로드하거나 항목을 직접 추가하면 이 단계에 표시됩니다.</p><button class="btn primary" type="button" data-openadd="items" data-step="1">이 단계에 자료 추가</button> <button class="btn" type="button" data-openadd="files" data-step="1">근거 파일 업로드</button></div>';
   }
   if(s.special){ h+=step6HTML(); }
   if(!s.special||ns.length){
@@ -956,13 +1141,13 @@ function renderStage(){
 }
 
 function renderAll(){
-  if(!st.type){ $('#start').hidden=false; $('#wizard').hidden=true; renderStart(); return; }
+  if(!st.type){ $('#start').hidden=false; $('#wizard').hidden=true; if(view.q.trim()) renderStartSearch(); else renderStart(); return; }
   $('#start').hidden=true; $('#wizard').hidden=false;
   if(view.q){ renderSearch(); renderStepper(); return; }
   renderStepper(); renderStage();
 }
 function goStep(n,noScroll){
-  st.step=Math.max(1,Math.min(9,n)); saveState(); view.q=''; $('#q').value=''; renderAll();
+  st.step=Math.max(1,Math.min(9,n)); st.mode='steps'; saveState(); view.q=''; $('#q').value=''; renderAll();
   if(!noScroll) window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -976,6 +1161,20 @@ function renderSearch(){
   h+='<h3>자주 묻는 질문 '+faqs.length+'건</h3>'+(faqs.map(f=>'<button class="resitem" type="button" data-gostep="6" data-faq="'+f.n+'"><b>Q'+f.n+'. '+esc(f.q)+'</b><br><small>'+esc(f.a.slice(0,90))+(f.a.length>90?'…':'')+'</small></button>').join('')||'<p class="hint">일치하는 질문이 없습니다.</p>');
   h+='</div><div class="nav"><button class="btn" type="button" id="q-clear">검색 종료</button></div>';
   $('#stage').innerHTML=h;
+}
+
+function nodeText(r){return JSON.stringify([r.title,r.sum,r.what,r.who,r.when,r.rows,r.docs,r.basis,r.warn,r.path,r.idx]).toLowerCase()}
+function renderStartSearch(){
+  const q=view.q.trim().toLowerCase(), hits=[];
+  allNodes().forEach(n=>['J','S'].forEach(tp=>{
+    if(n.tp.indexOf(tp)<0) return;
+    const o=n[tp]||{};
+    if(nodeText(Object.assign({},n,o,{rows:[].concat(arr(n.rows),arr(o.rows)),warn:[].concat(arr(n.warn),arr(o.warn)),basis:[].concat(arr(n.basis),arr(o.basis)),docs:[].concat(arr(n.docs),arr(o.docs))})).indexOf(q)>=0) hits.push({n,tp});
+  }));
+  const faqs=FAQ.filter(f=>(f.q+' '+f.a).toLowerCase().indexOf(q)>=0);
+  $('#start').innerHTML='<div class="stage-head"><h2>검색 결과 '+(hits.length+faqs.length)+'건</h2><span class="sub">“'+esc(view.q)+'” · 항목을 누르면 해당 급여 유형으로 열립니다</span></div><div class="results">'+
+    (hits.map(x=>{const s=STEPS.find(y=>y.n===x.n.step);return '<button class="resitem" type="button" data-pick="'+x.tp+'" data-gostep="'+x.n.step+'" data-open="'+esc(x.n.id)+'"><span class="badge blue">'+(x.tp==='S'?'시설급여':'재가급여')+'</span> <b>'+esc(x.n.title)+'</b> <small>'+esc(x.n.step)+'단계 '+esc(s?s.t:'')+'</small></button>'}).join('')||'<p class="hint">일치하는 항목이 없습니다.</p>')+
+    (faqs.length?'<h3>자주 묻는 질문 '+faqs.length+'건</h3>'+faqs.map(f=>'<button class="resitem" type="button" data-pick="J" data-gostep="6" data-faq="'+f.n+'"><b>Q'+f.n+'. '+esc(f.q)+'</b></button>').join(''):'')+'</div>';
 }
 
 /* ───── 파일(IndexedDB) ───── */
@@ -998,7 +1197,7 @@ const dbPut=rec=>tx('readwrite',s=>s.put(rec));
 const dbDel=id=>tx('readwrite',s=>s.delete(id));
 function fmtSize(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
 function fileRow(f,withStep){
-  return '<li><span>'+esc(f.name)+'</span><span class="badge gray">'+fmtSize(f.size)+'</span>'+(withStep?'<span class="badge blue">'+f.step+'단계</span>':'')+'<button class="btn sm" type="button" data-fdl="'+esc(f.id)+'">내려받기</button><button class="btn sm danger" type="button" data-fdel="'+esc(f.id)+'">삭제</button></li>';
+  return '<li><span>'+esc(f.name)+'</span><span class="badge gray">'+fmtSize(f.size)+'</span>'+(withStep?'<span class="badge blue">'+esc(f.step)+'단계</span>':'')+'<button class="btn sm" type="button" data-fdl="'+esc(f.id)+'">내려받기</button><button class="btn sm danger" type="button" data-fdel="'+esc(f.id)+'">삭제</button></li>';
 }
 function loadFiles(step){
   const ul=$('#file-list'); if(!ul) return;
@@ -1050,7 +1249,7 @@ function renderDlg(){
     '<div class="panel"><h3>가져오기</h3><p class="hint" style="margin:0 0 6px">같은 번호의 항목은 가져온 내용으로 바뀌고, 나머지는 합쳐집니다.</p><input id="io-file" type="file" accept="application/json,.json"><div id="io-msg" class="hint" role="status" style="margin-top:6px"></div></div>'+
     '<div class="notice"><b>원본 자료가 새로 나온 경우</b> 새 PDF를 Claude에게 전달하면 기본 데이터(9단계 항목)를 갱신한 새 HTML 파일로 다시 만들어 드립니다. 이 화면의 추가 자료는 위 내보내기·가져오기로 새 파일에 옮길 수 있습니다.</div>';
   } else {
-    body='<h3 style="margin:0 0 6px;font-size:15px">직접 추가한 항목('+user.nodes.length+')</h3>'+(user.nodes.length?'<ul class="userlist">'+user.nodes.map(n=>'<li><span class="badge blue">'+n.step+'단계</span><span>'+esc(n.title)+'</span><button class="btn sm" type="button" data-uedit="'+esc(n.id)+'">수정</button><button class="btn sm danger" type="button" data-udel="'+esc(n.id)+'">삭제</button></li>').join('')+'</ul>':'<p class="hint">아직 없습니다.</p>')+
+    body='<h3 style="margin:0 0 6px;font-size:15px">직접 추가한 항목('+user.nodes.length+')</h3>'+(user.nodes.length?'<ul class="userlist">'+user.nodes.map(n=>'<li><span class="badge blue">'+esc(n.step)+'단계</span><span>'+esc(n.title)+'</span><button class="btn sm" type="button" data-uedit="'+esc(n.id)+'">수정</button><button class="btn sm danger" type="button" data-udel="'+esc(n.id)+'">삭제</button></li>').join('')+'</ul>':'<p class="hint">아직 없습니다.</p>')+
     '<h3 style="margin:14px 0 6px;font-size:15px">첨부 파일</h3><ul class="userlist" id="m-files"><li class="hint">불러오는 중…</li></ul>'+
     '<h3 style="margin:14px 0 6px;font-size:15px">저장 데이터 초기화</h3><p class="hint" style="margin:0 0 6px">이 브라우저에 저장된 확인 표시와 담당 입력을 지웁니다(추가 항목·파일은 유지).</p><button class="btn danger sm" type="button" id="reset-marks">확인·담당 표시 초기화</button>';
   }
@@ -1072,6 +1271,15 @@ async function addFiles(files){
   if(msg) msg.textContent=ok+'개 저장'+(fail?', '+fail+'개 실패(용량 또는 저장 권한 확인)':'');
   refreshDlgFiles(); if(!view.q) loadFiles(st.step);
 }
+const str=(v,max)=>String(v==null?'':v).slice(0,max||2000);
+const strList=v=>arr(v).slice(0,100).map(x=>str(x));
+function cleanNode(n){
+  if(!n||typeof n!=='object') return null;
+  const step=Number(n.step), tp=String(n.tp), id=String(n.id);
+  if(!Number.isInteger(step)||step<1||step>9||['S','J','SJ'].indexOf(tp)<0||!/^u\d+$/.test(id)||!str(n.title).trim()) return null;
+  return {id,step,tp,title:str(n.title,80),sum:str(n.sum,140),what:strList(n.what),who:strList(n.who),when:str(n.when,120),docs:strList(n.docs),basis:strList(n.basis),warn:strList(n.warn),src:strList(n.src),user:true};
+}
+const okFile=f=>f&&/^f[a-z0-9]+$/i.test(String(f.id))&&Number.isInteger(Number(f.step))&&Number(f.step)>=1&&Number(f.step)<=9&&String(f.data||'').indexOf('data:')===0;
 function toB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)})}
 async function doExport(){
   const withFiles=$('#io-files').checked; const out={app:'ltc-flow',version:1,exported:new Date().toISOString(),nodes:user.nodes,mine,done,files:[]};
@@ -1083,12 +1291,13 @@ async function doImport(file){
   try{
     const j=JSON.parse(await file.text());
     if(j.app!=='ltc-flow') throw new Error('형식 불일치');
+    const all=arr(j.nodes), good=all.map(cleanNode).filter(Boolean), skipped=all.length-good.length;
     const ids=new Set(user.nodes.map(n=>n.id));
-    (j.nodes||[]).forEach(n=>{ if(ids.has(n.id)) user.nodes=user.nodes.map(x=>x.id===n.id?n:x); else user.nodes.push(n); });
+    good.forEach(n=>{ if(ids.has(n.id)) user.nodes=user.nodes.map(x=>x.id===n.id?n:x); else user.nodes.push(n); });
     Object.assign(mine,j.mine||{}); Object.assign(done,j.done||{});
     saveUser(); saveMine(); saveDone();
-    let fc=0; for(const f of (j.files||[])){ try{ const b=await (await fetch(f.data)).blob(); await dbPut({id:f.id,step:f.step,name:f.name,type:f.type,size:f.size,added:f.added,blob:b}); fc++; }catch(e){} }
-    msg.textContent='항목 '+(j.nodes||[]).length+'건, 첨부 '+fc+'건을 가져왔습니다.'; renderAll();
+    let fc=0; for(const f of arr(j.files).filter(okFile)){ try{ const b=await (await fetch(f.data)).blob(); await dbPut({id:String(f.id),step:Number(f.step),name:str(f.name,200),type:str(f.type,100),size:b.size,added:str(f.added,40),blob:b}); fc++; }catch(e){} }
+    msg.textContent='항목 '+good.length+'건, 첨부 '+fc+'건을 가져왔습니다.'+(skipped?' 형식이 맞지 않는 항목 '+skipped+'건은 제외했습니다.':''); renderAll();
   }catch(e){ msg.textContent='가져오기에 실패했습니다. 이 화면에서 내보낸 .json 파일인지 확인해 주세요.'; }
 }
 function lines(s){return String(s||'').split('\n').map(x=>x.trim()).filter(Boolean)}
@@ -1100,7 +1309,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.svc!==undefined && t.closest('#svc-panel')){
     const c=t.dataset.svc; let s=st.svc; s=s.indexOf(c)>=0?s.replace(c,''):s+c; if(!s) s=c; st.svc=Object.keys(SVC).filter(k=>s.indexOf(k)>=0).join(''); saveState(); renderStart(); return; }
   if(t.dataset.role!==undefined && t.closest('#start')){ st.role=t.dataset.role; saveState(); renderStart(); return; }
-  if(t.id==='go'){ if(st.type){ view.q=''; renderAll(); window.scrollTo({top:0}); } return; }
+  if(t.id==='go'||t.id==='go-due'){ if(st.type){ st.mode=t.id==='go-due'?'due':'steps'; saveState(); view.q=''; $('#q').value=''; renderAll(); window.scrollTo({top:0}); } return; }
+  if(t.dataset.mode){ st.mode=t.dataset.mode; saveState(); renderStage(); return; }
   if(t.dataset.step && t.closest('#stepper')){ goStep(parseInt(t.dataset.step,10)); return; }
   if(t.id==='btn-change'){ st.type=null; saveState(); renderAll(); return; }
   if(t.id==='btn-home'){ st.type=null; view.q=''; $('#q').value=''; saveState(); renderAll(); return; }
@@ -1118,7 +1328,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.tab6){ view.tab6=t.dataset.tab6; renderStage(); return; }
   if(t.dataset.faqc){ view.faqc=t.dataset.faqc; renderStage(); return; }
   if(t.id==='q-clear'){ view.q=''; $('#q').value=''; renderAll(); return; }
-  if(t.dataset.gostep){ const id=t.dataset.open, fq=t.dataset.faq; view.q=''; $('#q').value=''; st.step=parseInt(t.dataset.gostep,10); saveState(); if(id) open[id]=true; if(fq){ view.tab6='faq'; view.faqq=''; view.faqc='전체'; } renderAll(); if(id){ const c=$('#card-'+id); if(c) c.scrollIntoView({block:'start'}); } if(fq){ const d=$$('details.faq')[parseInt(fq,10)-1]; if(d){ d.open=true; d.scrollIntoView({block:'center'}); } } return; }
+  if(t.dataset.gostep){ const id=t.dataset.open, fq=t.dataset.faq; view.q=''; $('#q').value=''; if(t.dataset.pick){ st.type=t.dataset.pick; const nd=allNodes().find(x=>x.id===id); if(st.type==='J'&&nd&&nd.svc&&!nd.svc.split('').some(c=>st.svc.indexOf(c)>=0)) st.svc='요목간주단복'; } st.mode='steps'; st.step=parseInt(t.dataset.gostep,10); saveState(); if(id) open[id]=true; if(fq){ view.tab6='faq'; view.faqq=''; view.faqc='전체'; } renderAll(); if(id){ const c=$('#card-'+id); if(c) c.scrollIntoView({block:'start'}); } if(fq){ const d=$$('details.faq')[parseInt(fq,10)-1]; if(d){ d.open=true; d.scrollIntoView({block:'center'}); } } return; }
   if(t.dataset.edit){ editId=t.dataset.edit; dtab='items'; renderDlg(); if(dlg.showModal) dlg.showModal(); return; }
   if(t.dataset.del||t.dataset.udel){ const id=t.dataset.del||t.dataset.udel; if(confirm('이 항목을 삭제할까요?')){ user.nodes=user.nodes.filter(n=>n.id!==id); saveUser(); renderAll(); if(dlg.open) renderDlg(); } return; }
   if(t.dataset.uedit){ editId=t.dataset.uedit; dtab='items'; renderDlg(); return; }
@@ -1126,10 +1336,11 @@ document.addEventListener('click',e=>{
   if(t.dataset.fdl){ dbAll().then(l=>{const f=(l||[]).find(x=>x.id===t.dataset.fdl); if(f) download(f.blob,f.name)}); return; }
   if(t.dataset.fdel){ if(confirm('이 파일을 삭제할까요?')) dbDel(t.dataset.fdel).then(()=>{ if(dlg.open) renderDlg(); loadFiles(st.step); }); return; }
   if(t.id==='io-export'){ doExport(); return; }
-  if(t.id==='reset-marks'){ if(confirm('확인 표시와 기관 내 담당 입력을 모두 지울까요?')){ done={}; mine={}; saveDone(); saveMine(); renderAll(); } return; }
+  if(t.id==='reset-marks'){ if(confirm('확인 표시와 기관 내 담당 입력, 챙길 일 체크를 모두 지울까요?')){ done={}; mine={}; cyc={}; saveDone(); saveMine(); LS.set('ltc.cycle',cyc); renderAll(); } return; }
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.dataset&&t.dataset.cyc){ if(t.checked) cyc[t.dataset.cyc]=true; else delete cyc[t.dataset.cyc]; LS.set('ltc.cycle',cyc); renderStage(); return; }
   if(t.dataset&&t.dataset.done){ if(t.checked) done[t.dataset.done]=true; else delete done[t.dataset.done]; saveDone(); const c=$('#card-'+t.dataset.done); if(c) c.classList.toggle('done',t.checked); renderStepper(); return; }
   if(t.id==='f-in'){ addFiles(Array.from(t.files)); t.value=''; return; }
   if(t.id==='f-step'){ dstep=parseInt(t.value,10); return; }
@@ -1138,8 +1349,8 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.mine){ mine[t.dataset.mine]=t.value; if(!t.value) delete mine[t.dataset.mine]; saveMine(); return; }
-  if(t.id==='q'){ view.q=t.value; if(!st.type){ return; } renderAll(); return; }
-  if(t.id==='faq-q'){ view.faqq=t.value; const pos=t.selectionStart; renderStage(); const n=$('#faq-q'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } return; }
+  if(t.id==='q'){ view.q=t.value; renderAll(); return; }
+  if(t.id==='faq-q'){ view.faqq=t.value; const box=document.createElement('div'); box.innerHTML=faqHTML(); const nl=box.querySelector('#faq-list'), ol=$('#faq-list'); if(nl&&ol) ol.replaceWith(nl); return; }
 });
 document.addEventListener('submit',e=>{
   if(e.target.id!=='item-form') return; e.preventDefault();
@@ -1160,7 +1371,7 @@ document.addEventListener('drop',e=>{ if(e.target.closest&&e.target.closest('#dr
 
 /* ───── 하단 ───── */
 function renderFoot(){
-  $('#foot').innerHTML='<p>'+esc(DATA_DATE)+'</p><p>이 화면은 아래 5개 자료를 재구성한 업무 안내이며 법령·고시 개정에 따라 내용이 달라질 수 있습니다. 항목별 출처 쪽수와 원본을 함께 확인하시기 바랍니다.</p><ul style="margin:0;padding-left:18px">'+Object.keys(DOCS).map(k=>'<li>'+esc(DOCS[k].name)+' ('+DOCS[k].pages+'쪽)</li>').join('')+'</ul>';
+  $('#foot').innerHTML='<p>'+esc(DATA_DATE)+'</p><p>이 화면은 1단계는 법령·고시를, 그 밖의 단계는 아래 5개 자료를 재구성한 업무 안내이며 법령·고시 개정에 따라 내용이 달라질 수 있습니다. 항목별 출처 쪽수와 원본을 함께 확인하시기 바랍니다.</p><ul style="margin:0;padding-left:18px">'+Object.keys(DOCS).map(k=>'<li>'+esc(DOCS[k].name)+' ('+DOCS[k].pages+'쪽)</li>').join('')+'</ul>';
 }
 
 /* ───── 초기화 ───── */
