@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(10,15,25,.5)}
   <div class="top-in">
     <div class="brand">
       <h1>장기요양 신규기관 업무 흐름도</h1>
-      <small>교육컨설팅(시설·재가급여) 및 급여제공관리 전산 변경 자료 기준 · 자료 기준일은 하단 참조 · 시험판 v2 (2026-12-29)</small>
+      <small>교육컨설팅(시설·재가급여) 및 급여제공관리 전산 변경 자료 기준 · 자료 기준일은 하단 참조 · v2 (2026-12-29)</small>
     </div>
     <div class="tools">
       <div class="search"><label class="sr" for="q">검색</label><input id="q" type="search" placeholder="용어 검색 (예: 건강검진, 전자서명)" autocomplete="off"></div>
@@ -930,7 +930,7 @@ function renderStart(){
   const roleChips=['<button class="chip" type="button" data-role="" aria-pressed="'+(!st.role)+'">전체</button>'].concat(ROLES.map(r=>'<button class="chip" type="button" data-role="'+esc(r)+'" aria-pressed="'+(st.role===r)+'">'+esc(r)+'</button>')).join('');
   $('#start').innerHTML=
    '<div class="hero"><h2 id="h-start">장기요양기관 신규기관 업무 흐름도</h2><p>급여 유형을 고르면 개설 직후부터 지정 갱신까지 9단계로 업무를 안내합니다.</p></div>'+
-   '<div class="notice amber"><b>시험판 안내</b> 1단계 ‘개설 준비’는 법령·고시를 근거로 새로 채웠습니다(확인일 2026-12-29). 시·군·구별 심사기준은 지역 안내를 함께 확인해 주세요.</div>'+
+   '<div class="notice amber"><b>안내</b> 1단계 ‘개설 준비’는 법령·고시를 근거로 새로 채웠습니다(확인일 2026-12-29). 시·군·구별 심사기준은 지역 안내를 함께 확인해 주세요.</div>'+
    '<div class="choose">'+
    '<button class="choice" type="button" data-type="S" aria-pressed="'+(t==='S')+'"><h3>시설급여</h3><p>노인요양시설·노인요양공동생활가정 기준. 시설과 공생(공동생활가정)의 주기가 다른 항목은 함께 표기합니다.</p></button>'+
    '<button class="choice" type="button" data-type="J" aria-pressed="'+(t==='J')+'"><h3>재가급여</h3><p>방문요양·방문목욕·방문간호·주야간보호·단기보호·복지용구 기준. 아래에서 운영하는 서비스를 고릅니다.</p></button></div>'+
